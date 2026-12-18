@@ -301,10 +301,9 @@ main(int argc, char **argv)
 	sp = NULL;
 	if (sp == NULL)
 		sp = getservbyname("mlogin", "tcp");
-	if (sp == NULL) {
-		fprintf(stderr, "mrlogin: mlogin/tcp: unknown service.\n");
-		exit(1);
-	}
+	/* /etc/services may lack mlogin (Debian netbase does): use the port of mrlogind.socket. */
+	if (sp == NULL && !service_port)
+		service_port = htons(541);
 
 	t = getenv("TERM");
 	if (!t) t = "network";

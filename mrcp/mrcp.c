@@ -193,10 +193,9 @@ main(int argc, char *argv[])
 	argv += optind;
 
 	sp = getservbyname(shell = "mshell", "tcp");
-	if (sp == NULL) {
-		(void)fprintf(stderr, "mrcp: %s/tcp: unknown service\n", shell);
-		exit(1);
-	}
+	/* /etc/services may lack mshell (Debian netbase does): use the port of mrshd.socket. */
+	if (sp == NULL && !service_port)
+		service_port = htons(21212);
 	port = (service_port) ? service_port : sp->s_port;
 
 	if (!(pwd = getpwuid(userid = getuid()))) {
