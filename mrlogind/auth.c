@@ -279,6 +279,7 @@ auth_env(char **extra_env, unsigned int extra_env_len)
 #include <sys/socket.h>   /* for ruserok() in libc5 (!) */
 #include <netdb.h>        /* for ruserok() in glibc (!) */
 #include <syslog.h>      
+#include <stddef.h>      /* NULL */
 
 #if defined(__GLIBC__) && (__GLIBC__ >= 2)
 #define _check_rhosts_file  __check_rhosts_file
